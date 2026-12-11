@@ -23,6 +23,24 @@ cd apps/web && npx tsc -b && npm run build
 cd pipeline && ./run.sh                # IBA na výslovnú žiadosť vlastníka projektu
 ```
 
+## Testovacia databáza (lokálna kópia Supabase v Dockeri)
+
+Na skúšanie schémy, RLS a importu bez zásahu do skutočného projektu. Konfigurácia je v `supabase/config.toml`, migrácie v `supabase/migrations/`.
+
+```bash
+scripts/db.sh start          # spustí lokálnu kópiu (prvýkrát sťahuje obrazy, niekoľko minút)
+scripts/db.sh db reset       # zmaže lokálnu DB a znova použije všetky migrácie
+scripts/db.sh status         # adresy a kľúče lokálnej kópie
+scripts/db.sh stop           # zastaví kópiu
+scripts/local-env.sh         # zapíše apps/web/.env.testdb.local
+cd apps/web && npm run dev:testdb   # web proti lokálnej kópii (Mapy.com kľúč z .env.local)
+```
+
+- Vyžaduje bežiaci Docker (Docker Desktop). `scripts/db.sh` spúšťa Supabase CLI cez `npm exec` v pripnutej verzii.
+- Studio (SQL Editor, tabuľky, používatelia): http://127.0.0.1:54323. Postgres: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`.
+- Postup zmien v DB: najprv migrácia a test v lokálnej kópii, až potom vlastník projektu spustí rovnaké SQL v skutočnom projekte (SQL Editor).
+- Google prihlásenie je v lokálnej kópii vypnuté. RLS sa testuje v SQL s podvrhnutým používateľom (`set local role authenticated` + `request.jwt.claims`). Kto chce Google aj lokálne: do Google OAuth klienta pridať redirect `http://127.0.0.1:54321/auth/v1/callback`, do `supabase/.env` dať `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` a `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` a v `config.toml` zapnúť `[auth.external.google]` s `client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"`, `secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"`.
+
 ## Pravidlá projektu
 
 - **Dátová pipeline sa nikdy nespúšťa automaticky** (žiadny cron, žiadny CI trigger). Len keď o to vlastník projektu výslovne požiada.

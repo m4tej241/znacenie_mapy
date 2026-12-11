@@ -36,7 +36,7 @@ Doplní sa v diskusii.
 ## Otvorené otázky
 
 - Čo s označeniami urobenými pred prihlásením (zahodiť, alebo uložiť po prihlásení)?
-- Závisí od rozhodnutia v T-001 (ukladá sa aj geometria úseku?).
+- ~~Ukladá sa aj geometria úseku?~~ Rozhodnuté v T-001: nie, ukladá sa len `segment_id`, geometria je v tabuľke `segments`.
 
 ## Výsledok implementácie
 

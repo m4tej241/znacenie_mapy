@@ -1,0 +1,8 @@
+# Dočasné súbory Supabase CLI
+.branches
+.temp
+
+# Lokálne tajomstvá (napr. Google klient pre lokálnu kópiu)
+.env
+.env.*
+!.env.example
