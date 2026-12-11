@@ -1,7 +1,7 @@
 ---
 id: T-002
 nazov: Prihlásenie cez Google a odhlásenie
-stav: review
+stav: done
 faza: 1
 zavisi-od: []
 vetva: claude/tender-mayer-pcm8qp
@@ -75,11 +75,11 @@ Bez týchto krokov prihlásenie nefunguje. Kľúče a tajomstvá nikdy do gitu a
 - [x] `/app/` bez relácie zobrazí prihlasovaciu obrazovku, nie mapu. Nenačíta sa MapLibre, dlaždice Mapy.com ani `trails.pmtiles`.
 - [x] Na obrazovke je jediný spôsob prihlásenia: tlačidlo „Prihlásiť sa cez Google“. Žiadne pole na e-mail ani heslo.
 - [x] Klik na tlačidlo presmeruje na Supabase (`/auth/v1/authorize?provider=google`, PKCE) s návratom na `/app/`.
-- [ ] Po prihlásení skutočným Google účtom sa zobrazí mapa. *(neoverené, čaká na Supabase projekt)*
+- [x] Po prihlásení skutočným Google účtom sa zobrazí mapa. *(overil vlastník projektu 16. 11. 2026 v Safari, po oprave nižšie)*
 - [x] S platnou reláciou sa zobrazí mapa a v paneli nástrojov „Odhlásiť sa“.
 - [x] Pozícia mapy z URL sa po návrate z prihlásenia obnoví.
 - [x] Chyba pri návrate (`?error=…`) zobrazí „Prihlásenie sa nepodarilo. Skús to znova.“ a URL sa vyčistí.
-- [ ] „Odhlásiť sa“ odhlási a zobrazí prihlasovaciu obrazovku. *(neoverené, vyžaduje spojenie so Supabase)*
+- [x] „Odhlásiť sa“ odhlási a zobrazí prihlasovaciu obrazovku. *(overil vlastník projektu 16. 11. 2026)*
 - [x] Bez premenných Supabase sa zobrazí zrozumiteľná chyba.
 - [x] Prihlasovacia obrazovka nemá vodorovný posuvník pri 390 px a nenačítava písma z Google.
 - [x] Úvodná stránka `/` funguje bez prihlásenia a jej bundle neobsahuje Supabase ani MapLibre.
@@ -116,7 +116,14 @@ Implementované na vetve `claude/tender-mayer-pcm8qp` (cloudová relácia, nie `
 - s podvrhnutou reláciou v `localStorage` sa vykreslí mapa a tlačidlo „Odhlásiť sa“ s e-mailom v `title`,
 - `tsc -b` a `npm run build -- --base=/znacenie_mapy/` prešli.
 
-**Neoverené:** skutočné prihlásenie Google účtom a odhlásenie. Vyžadujú Supabase projekt a Google OAuth klienta podľa návodu vyššie.
+**Neoverené:** nič. Odhlásenie so skutočnou reláciou overil vlastník projektu 16. 11. 2026.
+
+**Doplnené 16. 11. 2026 (na vetve `dev`, zatiaľ necommitnuté):**
+- Vlastník projektu založil Supabase projekt a Google OAuth klienta podľa návodu. Google je zapnutý, Email vypnutý, skutočné hodnoty sú v `apps/web/.env.local`.
+- **Oprava bielej mapy po prihlásení:** `maplibre-gl.css` sa po presune do `App.tsx` načíta až po `styles.css` a jeho `.maplibregl-map { position: relative }` prebilo `.map { position: absolute }`, takže mapa mala nulovú výšku (panel nástrojov bol viditeľný). `src/styles.css`: pravidlo rozšírené na `.map, .map.maplibregl-map`.
+- `src/AuthGate.tsx`: `MapErrorBoundary` okolo mapy (text „Mapu sa nepodarilo načítať. Skús obnoviť stránku.“ a správa chyby), počas čakania „Overujem prihlásenie…“ a „Načítavam mapu…“ namiesto prázdnej stránky.
+- Prihlásenie skutočným Google účtom a zobrazenie mapy overil vlastník projektu lokálne v Safari.
+- GitHub secrets `SUPABASE_URL` a `SUPABASE_ANON_KEY` sú pridané (16. 11. 2026). Pre nasadenú verziu ešte chýba merge `dev` → `main`.
 
 **Odchýlky a poznámky:**
 - Tiket už nezávisí od T-001: stačí Supabase projekt, schéma nie je potrebná.

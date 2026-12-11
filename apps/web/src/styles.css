@@ -15,7 +15,10 @@ body,
   height: 100%;
 }
 
-.map {
+/* maplibre-gl.css sa načíta až po prihlásení (neskôr než tento súbor) a nastavuje
+   .maplibregl-map { position: relative }. Bez vyššej špecifickosti by mapa mala nulovú výšku. */
+.map,
+.map.maplibregl-map {
   position: absolute;
   inset: 0;
 }
