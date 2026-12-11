@@ -15,7 +15,7 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 
 | Tiket | Názov | Fáza | Stav | Závisí od |
 |---|---|---|---|---|
-| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | in-progress | – |
+| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | review | – |
 | [T-002](T-002-prihlasenie.md) | Prihlásenie cez Google a odhlásenie | 1 | done | – |
 | [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | draft | T-001, T-002 |
 | [T-004](T-004-vrstva-prejdenych.md) | Vrstva prejdených úsekov z databázy | 1 | draft | T-003 |

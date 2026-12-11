@@ -1,7 +1,7 @@
 ---
 id: T-001
 nazov: Supabase projekt a databázová schéma
-stav: in-progress
+stav: review
 faza: 1
 zavisi-od: []
 vetva: tiket/T-001-supabase-schema
@@ -150,7 +150,7 @@ ID úsekov v databáze musia pochádzať z **toho istého behu pipeline** ako na
 - [x] `my_walked_segments()` vráti FeatureCollection len s úsekmi volajúceho, každý Feature má `sid`, `colors`, `len` a geometriu LineString. Bez označení vráti prázdny zoznam `features`. *(lokálna kópia)*
 - [x] Zmazanie používateľa v *Authentication → Users* zmaže jeho riadky v `user_segments`. *(lokálna kópia, zmazaním v `auth.users`)*
 - [x] Veľkosť databázy po importe je pod 100 MB (limit bezplatného plánu je 500 MB). *(lokálna kópia: 71 MB)*
-- [ ] V gite nie je `pipeline/.env` ani žiadny kľúč či heslo.
+- [x] V gite nie je `pipeline/.env` ani žiadny kľúč či heslo. *(overené 11. 12. 2026: v gite sú len `.env.example`, ani v histórii nie je žiadny `.env`)*
 - [x] `cd apps/web && npx tsc -b && npm run build` prejde bez chýb.
 
 ## Overenie
@@ -198,7 +198,7 @@ rollback;
 
 ## Výsledok implementácie
 
-Rozpracované 16. 11. 2026 spolu s vlastníkom projektu, krok za krokom (nie cez `/implement`), zatiaľ necommitnuté na `dev`.
+Rozpracované 16. 11. 2026 spolu s vlastníkom projektu, krok za krokom (nie cez `/implement`). Commitnuté 11. 12. 2026 na vetve `tiket/T-001-supabase-schema`.
 
 - [x] Krok 1: napísané `supabase/migrations/20261116000000_schema.sql`, `pipeline/import_db.py`, do `pipeline/requirements.txt` pridané `psycopg[binary]>=3.1`. Skontrolovaná len syntax Pythonu, proti databáze ešte nič nebežalo.
 - [x] Krok 2: Docker Desktop 29.9.3 nainštalovaný, `scripts/db.sh start` prebehol (Postgres 17.11, PostGIS 3.3.7 v schéme `extensions`). Migrácia `20261116000000` sa pri štarte použila bez chyby: obe tabuľky existujú a majú zapnuté RLS, funkcia `my_walked_segments` existuje. Oprava `scripts/db.sh`: `npm exec` namiesto `npx` (na Macu vlastníka nie je `npx` v PATH) a doplnená cesta k `docker`.
@@ -211,6 +211,8 @@ Rozpracované 16. 11. 2026 spolu s vlastníkom projektu, krok za krokom (nie cez
 - [x] Krok 4: `pipeline/.venv` (systémový Python 3.9.6, osmium 4.3.2, shapely 2.0.7, psycopg 3.2.13), tippecanoe 2.79.0 skompilovaný v `pipeline/.tippecanoe-src`. Beh `pipeline/run.sh` na žiadosť vlastníka (OSM dáta zo 16. 11. 2026): 8 660 trás, **41 065 úsekov**, spolu 63 316 km, medián 730 m. Trval 31 minút (z toho asi 22 minút sťahovanie), špička pamäte 3,2 GB. Nový `apps/web/public/trails.pmtiles` (45,4 MB).
 - [x] Krok 5: import do lokálnej kópie trvá asi 3 sekundy. V `segments` je 41 065 riadkov (rovnako ako v súbore), všetky ID jedinečné, žiadna neplatná geometria, SRID 4326. Opakovaný import počet ani veľkosť nezmení. Veľkosť: tabuľka s indexmi 53 MB, celá databáza 71 MB. RPC s 1 000 označenými úsekmi vráti 1 000 Features (694 kB) za 86 ms. Adresa `https://…` namiesto `postgresql://…` skončí zrozumiteľnou hláškou. `tsc -b` a `vite build` prešli.
   - Úprava oproti tiketu: upsert neprepisuje nezmenené riadky (`where … is distinct from …`). Bez toho opakovaný import zdvojil miesto (105 MB namiesto 53 MB).
-- [ ] Krok 6: migrácia a import v skutočnom projekte.
-- [ ] Krok 7: commit, revízia, merge do `dev`.
+- [x] Krok 6 (11. 12. 2026): migrácia v skutočnom projekte už bola použitá (spustil ju vlastník v SQL Editore, opakované spustenie skončilo `relation "segments" already exists`). Kontrola v SQL Editore: obe tabuľky so stĺpcami podľa migrácie, RLS zapnuté, 4 politiky, funkcia `my_walked_segments`. Vlastník zmenil heslo databázy (staré v `pipeline/.env` už neplatilo).
+  - Import `import_db.py data/segments.geojsonl --data-version 1`: 41 065 riadkov (rovnako ako v súbore), 76 s cez session pooler. Všetky ID jedinečné, žiadna neplatná geometria, databáza 72 MB.
+  - Kontrola v skutočnom projekte (transakcie s `rollback`): `anon` dostane `permission denied` pre `segments`, `user_segments` aj `my_walked_segments()`; prihlásený používateľ číta 41 065 úsekov, RPC bez označení vráti prázdne `features`, zápis do `segments` je zamietnutý.
+- [ ] Krok 7: revízia vlastníkom a merge do `dev`. *(commit hotový)*
 
