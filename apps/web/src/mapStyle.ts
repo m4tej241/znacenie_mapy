@@ -49,6 +49,8 @@ export function buildStyle(apiKey: string): StyleSpecification {
       [TRAILS_SOURCE]: {
         type: 'vector',
         url: `pmtiles://${new URL(`${import.meta.env.BASE_URL}trails.pmtiles`, window.location.href).href}`,
+        // Feature-state a feature.id sú stabilné sid úseku (rovnaké ako segments.id v databáze).
+        promoteId: 'sid',
         attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>',
       },
     },
