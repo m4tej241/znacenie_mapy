@@ -15,7 +15,7 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 
 | Tiket | Názov | Fáza | Stav | Závisí od |
 |---|---|---|---|---|
-| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | review | – |
+| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | done | – |
 | [T-002](T-002-prihlasenie.md) | Prihlásenie cez Google a odhlásenie | 1 | done | – |
 | [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | draft | T-001, T-002 |
 | [T-004](T-004-vrstva-prejdenych.md) | Vrstva prejdených úsekov z databázy | 1 | draft | T-003 |
@@ -24,15 +24,15 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 | [T-007](T-007-uvodna-stranka.md) | Úvodná stránka s cenníkom (mesačné a ročné predplatné) | 4 | review | – |
 | [T-008](T-008-menu-uctu.md) | Menu účtu vpravo hore na mape | 1 | draft | T-002 |
 
-## Ďalšie kroky (stav k 11. 12. 2026)
+## Ďalšie kroky (stav k 12. 12. 2026)
 
-Kde sme skončili: databáza v skutočnom Supabase projekte je hotová (schéma, RLS, 41 065 úsekov naimportovaných a overených). Práca na T-001 je na vetve `tiket/T-001-supabase-schema` (pushnutá), tiket je v stave `review`.
+Kde sme skončili: T-001 je hotová a zmergovaná v `dev` (schéma, RLS, 41 065 úsekov v skutočnom Supabase projekte, testovacia databáza v `scripts/` a `supabase/`).
 
-1. **Revízia T-001 a merge do `dev`.** Pozrieť zmeny na vetve `tiket/T-001-supabase-schema`, potom merge do `dev` a stav tiketu `done`. Až po merge bude v `dev` aj testovacia databáza (`scripts/`, `supabase/`) a jej popis v `CLAUDE.md`.
-2. **T-007 (úvodná stránka) uzavrieť.** Je už zmergovaná v `dev`, ale stále v stave `review`. Skontrolovať a prepnúť na `done`.
-3. **T-003: Ukladanie označení do databázy.** Ďalšia veľká funkcia. Tiket je `draft`: najprv diskusia a `/ticket` (doriešiť otvorenú otázku o označeniach pred prihlásením, mapa je však už len za prihlásením), stav `ready`, potom `/implement T-003`.
-4. **Potom T-004** (vrstva prejdených úsekov z databázy), ďalej T-005, T-006, T-008.
-5. **Nasadenie:** `dev` je pred `main` (prihlásenie a úvodná stránka ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
+1. **T-007 (úvodná stránka) uzavrieť.** Je už zmergovaná v `dev`, ale stále v stave `review`. Skontrolovať a prepnúť na `done`.
+2. **T-003: Ukladanie označení do databázy.** Ďalšia veľká funkcia. Tiket je `draft`: najprv diskusia a `/ticket` (doriešiť otvorenú otázku o označeniach pred prihlásením, mapa je však už len za prihlásením), stav `ready`, potom `/implement T-003`.
+3. **Potom T-004** (vrstva prejdených úsekov z databázy), ďalej T-005, T-006, T-008.
+4. **Nasadenie:** `dev` je pred `main` (prihlásenie a úvodná stránka ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
+5. **Pred prvou aktualizáciou dát trás** (nový beh pipeline + import): vymyslieť, ako preniesť označenia z úsekov, ktoré v OSM zmenili tvar a dostali nové ID. Pipeline aj import treba vtedy spustiť spolu.
 
 Dobré vedieť:
 - Supabase na bezplatnom pláne po zhruba týždni nečinnosti projekt pozastaví. Pred prácou ho treba v dashboarde obnoviť (Restore).

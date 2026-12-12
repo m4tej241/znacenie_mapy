@@ -1,7 +1,7 @@
 ---
 id: T-001
 nazov: Supabase projekt a databázová schéma
-stav: review
+stav: done
 faza: 1
 zavisi-od: []
 vetva: tiket/T-001-supabase-schema
