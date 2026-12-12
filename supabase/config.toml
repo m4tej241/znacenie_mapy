@@ -28,11 +28,11 @@ site_url = "http://localhost:5173/app/"
 additional_redirect_urls = ["http://localhost:5173/app/"]
 enable_signup = true
 
-# Rovnako ako v ostrom projekte: e-mail ani heslo sa nepoužívajú.
-# Testovacích používateľov vytvor v Studiu (Authentication → Users → Add user)
-# alebo priamo v SQL (pozri tikety).
+# Ostrý projekt e-mail ani heslo nepoužíva. Tu je prihlásenie heslom zapnuté len kvôli
+# tlačidlu „Prihlásiť ako testovací používateľ“ (iba pri `npm run dev:testdb`, súbor
+# apps/web/src/TestLogin.tsx). Toto nastavenie sa do skutočného projektu neprenáša.
 [auth.email]
-enable_signup = false
+enable_signup = true
 enable_confirmations = false
 
 # Prihlásenie cez Google v lokálnej kópii je vypnuté. Zapnutie: pozri CLAUDE.md.

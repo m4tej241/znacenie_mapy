@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { signInWithGoogle } from './auth'
+import { TestLogin } from './TestLogin'
 
 export function LoginScreen({ failed }: { failed: boolean }) {
   const [error, setError] = useState(failed)
@@ -48,6 +49,9 @@ export function LoginScreen({ failed }: { failed: boolean }) {
             Prihlásenie sa nepodarilo. Skús to znova.
           </p>
         )}
+
+        {/* Vite túto podmienku vyhodnotí pri builde, do ostrej verzie sa TestLogin nedostane. */}
+        {import.meta.env.MODE === 'testdb' && <TestLogin />}
 
         <a className="login__back" href="../">
           Späť na úvodnú stránku
