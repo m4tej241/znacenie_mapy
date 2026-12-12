@@ -1,7 +1,7 @@
 ---
 id: T-007
 nazov: Úvodná stránka s cenníkom (mesačné a ročné predplatné)
-stav: review
+stav: done
 faza: 4
 zavisi-od: []
 vetva: tiket/T-007-uvodna-stranka

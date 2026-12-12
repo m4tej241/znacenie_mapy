@@ -21,18 +21,17 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 | [T-004](T-004-vrstva-prejdenych.md) | Vrstva prejdených úsekov z databázy | 1 | draft | T-003 |
 | [T-005](T-005-undo-offline.md) | Undo a hlásenie pri výpadku internetu | 1 | draft | T-003 |
 | [T-006](T-006-ucet-zmazanie.md) | Stránka účtu a zmazanie účtu | 1 | draft | T-002 |
-| [T-007](T-007-uvodna-stranka.md) | Úvodná stránka s cenníkom (mesačné a ročné predplatné) | 4 | review | – |
+| [T-007](T-007-uvodna-stranka.md) | Úvodná stránka s cenníkom (mesačné a ročné predplatné) | 4 | done | – |
 | [T-008](T-008-menu-uctu.md) | Menu účtu vpravo hore na mape | 1 | draft | T-002 |
 
 ## Ďalšie kroky (stav k 12. 12. 2026)
 
 Kde sme skončili: T-001 je hotová a zmergovaná v `dev` (schéma, RLS, 41 065 úsekov v skutočnom Supabase projekte, testovacia databáza v `scripts/` a `supabase/`).
 
-1. **T-007 (úvodná stránka) uzavrieť.** Je už zmergovaná v `dev`, ale stále v stave `review`. Skontrolovať a prepnúť na `done`.
-2. **T-003: Ukladanie označení do databázy.** Ďalšia veľká funkcia. Tiket je `draft`: najprv diskusia a `/ticket` (doriešiť otvorenú otázku o označeniach pred prihlásením, mapa je však už len za prihlásením), stav `ready`, potom `/implement T-003`.
-3. **Potom T-004** (vrstva prejdených úsekov z databázy), ďalej T-005, T-006, T-008.
-4. **Nasadenie:** `dev` je pred `main` (prihlásenie a úvodná stránka ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
-5. **Pred prvou aktualizáciou dát trás** (nový beh pipeline + import): vymyslieť, ako preniesť označenia z úsekov, ktoré v OSM zmenili tvar a dostali nové ID. Pipeline aj import treba vtedy spustiť spolu.
+1. **T-003: Ukladanie označení do databázy.** Ďalšia veľká funkcia. Tiket je `draft`: najprv diskusia a `/ticket` (doriešiť otvorenú otázku o označeniach pred prihlásením, mapa je však už len za prihlásením), stav `ready`, potom `/implement T-003`.
+2. **Potom T-004** (vrstva prejdených úsekov z databázy), ďalej T-005, T-006, T-008.
+3. **Nasadenie:** `dev` je pred `main` (prihlásenie a úvodná stránka ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
+4. **Pred prvou aktualizáciou dát trás** (nový beh pipeline + import): vymyslieť, ako preniesť označenia z úsekov, ktoré v OSM zmenili tvar a dostali nové ID. Pipeline aj import treba vtedy spustiť spolu.
 
 Dobré vedieť:
 - Supabase na bezplatnom pláne po zhruba týždni nečinnosti projekt pozastaví. Pred prácou ho treba v dashboarde obnoviť (Restore).
