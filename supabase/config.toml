@@ -1,0 +1,56 @@
+# Lokálna testovacia kópia Supabase (beží v Dockeri, spúšťa ju Supabase CLI).
+# Slúži len na skúšanie. Skutočný projekt je na supabase.com.
+# Návod: pozri CLAUDE.md, časť „Testovacia databáza“.
+
+project_id = "znacenie-mapy"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+# Rovnaká hlavná verzia Postgresu ako v skutočnom projekte
+# (over v Supabase: Project Settings → Infrastructure).
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173/app/"
+additional_redirect_urls = ["http://localhost:5173/app/"]
+enable_signup = true
+
+# Ostrý projekt e-mail ani heslo nepoužíva. Tu je prihlásenie heslom zapnuté len kvôli
+# tlačidlu „Prihlásiť ako testovací používateľ“ (iba pri `npm run dev:testdb`, súbor
+# apps/web/src/TestLogin.tsx). Toto nastavenie sa do skutočného projektu neprenáša.
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# Prihlásenie cez Google v lokálnej kópii je vypnuté. Zapnutie: pozri CLAUDE.md.
+[auth.external.google]
+enabled = false
+
+# Služby, ktoré appka nepoužíva, sú vypnuté, aby Docker nežral pamäť.
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[inbucket]
+enabled = false

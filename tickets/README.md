@@ -15,10 +15,25 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 
 | Tiket | Názov | Fáza | Stav | Závisí od |
 |---|---|---|---|---|
-| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | draft | – |
-| [T-002](T-002-prihlasenie.md) | Prihlásenie, registrácia a odhlásenie | 1 | draft | T-001 |
-| [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | draft | T-001, T-002 |
+| [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | done | – |
+| [T-002](T-002-prihlasenie.md) | Prihlásenie cez Google a odhlásenie | 1 | done | – |
+| [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | done | T-001, T-002 |
 | [T-004](T-004-vrstva-prejdenych.md) | Vrstva prejdených úsekov z databázy | 1 | draft | T-003 |
 | [T-005](T-005-undo-offline.md) | Undo a hlásenie pri výpadku internetu | 1 | draft | T-003 |
 | [T-006](T-006-ucet-zmazanie.md) | Stránka účtu a zmazanie účtu | 1 | draft | T-002 |
-| [T-007](T-007-uvodna-stranka.md) | Úvodná stránka s cenníkom (mesačné a ročné predplatné) | 4 | draft | – |
+| [T-007](T-007-uvodna-stranka.md) | Úvodná stránka s cenníkom (mesačné a ročné predplatné) | 4 | done | – |
+| [T-008](T-008-menu-uctu.md) | Menu účtu vpravo hore na mape | 1 | draft | T-002 |
+
+## Ďalšie kroky (stav k 12. 12. 2026)
+
+Kde sme skončili: T-003 je hotová a zmergovaná v `dev` (označenia sa ukladajú do `user_segments`, optimistický update, hlášky pri chybách). Lokálna testovacia kópia má pri `npm run dev:testdb` tlačidlo „Prihlásiť ako testovací používateľ“.
+
+1. **T-004: Vrstva prejdených úsekov z databázy.** Tiket je `draft`: najprv diskusia a `/ticket`, stav `ready`, potom `/implement T-004` (treba bežiaci Docker Desktop).
+2. **Potom T-005, T-006, T-008.**
+3. **Nasadenie:** `dev` je pred `main` (prihlásenie, úvodná stránka a ukladanie označení ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
+4. **Pred prvou aktualizáciou dát trás** (nový beh pipeline + import): vymyslieť, ako preniesť označenia z úsekov, ktoré v OSM zmenili tvar a dostali nové ID. Pipeline aj import treba vtedy spustiť spolu.
+
+Dobré vedieť:
+- Supabase na bezplatnom pláne po zhruba týždni nečinnosti projekt pozastaví. Pred prácou ho treba v dashboarde obnoviť (Restore).
+- Heslo databázy bolo 11. 12. 2026 zmenené a je v `pipeline/.env` (nie je v gite). Nájdeš ho v Supabase: Database → Settings, alebo tlačidlo Connect.
+- Nič z toho nič nestojí: Supabase, Mapy.com (Basic), GitHub Pages aj Google prihlásenie sú na bezplatných plánoch.
