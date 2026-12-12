@@ -1,10 +1,10 @@
 ---
 id: T-003
 nazov: Ukladanie označení do databázy
-stav: ready
+stav: review
 faza: 1
 zavisi-od: [T-001, T-002]
-vetva:
+vetva: tiket/T-003-ukladanie-oznaceni
 ---
 
 ## Kontext
@@ -86,18 +86,18 @@ export async function unmarkWalked(sid: string): Promise<void> {
 
 ## Akceptačné kritériá
 
-- [ ] Označený úsek zostane označený po obnovení stránky (F5) aj po odhlásení a novom prihlásení.
-- [ ] Zrušené označenie zostane zrušené po obnovení stránky.
-- [ ] V tabuľke `user_segments` vznikne pri označení riadok so správnym `user_id` a `segment_id` = `sid` úseku a pri zrušení zmizne.
-- [ ] Úsek sa zafarbí hneď po kliknutí, bez čakania na odpoveď servera.
-- [ ] Ak uloženie zlyhá, úsek sa vráti do pôvodného stavu, počítadlo tiež, a zobrazí sa `Úsek sa nepodarilo uložiť. Skús to znova.`
-- [ ] Počas načítania označení je v toolbare `Načítavam prejdené úseky…` a úsek sa nedá označiť (tlačidlo je neaktívne, rýchly režim nič neprepne).
-- [ ] Ak načítanie zlyhá, zobrazí sa `Prejdené úseky sa nepodarilo načítať.` a `Skúsiť znova` po obnovení spojenia načíta označenia.
-- [ ] Opakované rýchle kliky na ten istý úsek počas ukladania nezmenia jeho stav, kým sa uloženie neskončí.
-- [ ] `Prejdené: N` po obnovení stránky ukazuje počet riadkov používateľa v `user_segments`.
-- [ ] Viac ako 1000 označení sa načíta celé (stránkovanie).
-- [ ] Hover, výber úseku a panel s detailom fungujú ako predtým (s `sid` namiesto numerického ID).
-- [ ] `cd apps/web && npx tsc -b && npm run build` prejde bez chýb.
+- [x] Označený úsek zostane označený po obnovení stránky (F5) aj po odhlásení a novom prihlásení.
+- [x] Zrušené označenie zostane zrušené po obnovení stránky.
+- [x] V tabuľke `user_segments` vznikne pri označení riadok so správnym `user_id` a `segment_id` = `sid` úseku a pri zrušení zmizne.
+- [x] Úsek sa zafarbí hneď po kliknutí, bez čakania na odpoveď servera.
+- [x] Ak uloženie zlyhá, úsek sa vráti do pôvodného stavu, počítadlo tiež, a zobrazí sa `Úsek sa nepodarilo uložiť. Skús to znova.`
+- [x] Počas načítania označení je v toolbare `Načítavam prejdené úseky…` a úsek sa nedá označiť (tlačidlo je neaktívne, rýchly režim nič neprepne).
+- [x] Ak načítanie zlyhá, zobrazí sa `Prejdené úseky sa nepodarilo načítať.` a `Skúsiť znova` po obnovení spojenia načíta označenia.
+- [x] Opakované rýchle kliky na ten istý úsek počas ukladania nezmenia jeho stav, kým sa uloženie neskončí.
+- [x] `Prejdené: N` po obnovení stránky ukazuje počet riadkov používateľa v `user_segments`.
+- [x] Viac ako 1000 označení sa načíta celé (stránkovanie).
+- [x] Hover, výber úseku a panel s detailom fungujú ako predtým (s `sid` namiesto numerického ID).
+- [x] `cd apps/web && npx tsc -b && npm run build` prejde bez chýb.
 
 ## Overenie
 
@@ -126,3 +126,32 @@ Overuje sa **proti lokálnej testovacej kópii Supabase** (návod v `CLAUDE.md`,
 žiadne
 
 ## Výsledok implementácie
+
+Overené 12. 12. 2026 proti lokálnej kópii Supabase (import 41 065 úsekov z `pipeline/data/segments.geojsonl` do `127.0.0.1:54322`, testovací používateľ cez admin API lokálnej kópie, relácia podvrhnutá v headless Chrome).
+
+### Zmenené súbory
+
+- `apps/web/src/walked.ts` (nový): `loadWalked()` so stránkovaním po 1000 riadkoch, `markWalked()` (upsert s `ignoreDuplicates`), `unmarkWalked()` (delete podľa `segment_id`). Pri chybe vyhodia výnimku.
+- `apps/web/src/mapStyle.ts`: `promoteId: 'sid'` vo vektorovom zdroji trás.
+- `apps/web/src/App.tsx`: `fid` nahradené `sid: string` (hover, výber, rýchly režim, panel); stav `loadState`, `walked: Set<string>`, ref `pending`; načítanie označení pri otvorení mapy a feature-state až po `load` mapy aj načítaní označení; optimistický `toggleWalked` s vrátením pri chybe; počítadlo `Načítavam prejdené úseky…` / `Prejdené: N`; hlášky o chybe načítania (s `Skúsiť znova`) a uloženia (zmizne po 5 s alebo po ×); tlačidlo v paneli `disabled`, kým nie sú označenia načítané.
+- `apps/web/src/styles.css`: kontajner `.bottom` dole v strede (hláška nad panelom), `.toast`, `.toast__action`, `.toast__close`, vzhľad neaktívneho tlačidla. `.panel` už nemá vlastné absolútne umiestnenie, poloha je rovnaká ako predtým (40 px odspodu, v strede).
+
+### Overenie kritérií
+
+- Po F5 aj po odhlásení (`Odhlásiť sa` → prihlasovacia obrazovka) a novom prihlásení: `Prejdené: 1`, úsek zafarbený (snímka).
+- Zrušenie → F5: `Prejdené: 0`, úsek nezafarbený, riadok v DB zmizol.
+- V `user_segments` vznikol riadok `7f35d393-… cec7b27e5667c363` (ID testovacieho používateľa, `sid` magistrály pri Štrbskom plese, existuje v `segments`).
+- Pri POST oneskorenom o 2 s: 200 ms po kliku `Prejdené: 1` a úsek zafarbený, v DB ešte nič; po odpovedi riadok v DB.
+- Zablokovaný POST: počítadlo späť na 0, tlačidlo znova `Označiť ako prejdené`, hláška `Úsek sa nepodarilo uložiť. Skús to znova.` (snímka), po 5 s zmizla.
+- GET oneskorený o 8 s: v toolbare `Načítavam prejdené úseky…`, tlačidlo `disabled` (snímka), klik v rýchlom režime nič nezmenil (DB prázdna).
+- Zablokovaný GET: po ~3,5 s (supabase-js pri sieťovej chybe sám niekoľkokrát zopakuje GET) hláška `Prejdené úseky sa nepodarilo načítať.` + `Skúsiť znova` (snímka); po odblokovaní a kliku hláška zmizla, `Prejdené: 1`.
+- Tri rýchle kliky v rýchlom režime (POST oneskorený o 1,5 s): odišiel jediný POST, úsek zostal označený, `Prejdené: 1`.
+- Stránkovanie: 1501 riadkov v DB → dve požiadavky (`offset=0`, `offset=1000`), `Prejdené: 1501`.
+- Hover, výber úseku a panel s detailom (trasy, dĺžka, ID) fungujú s `sid`.
+- `npx tsc -b && npm run build` prešlo (len známe upozornenie Vite na veľkosť chunku).
+
+### Odchýlky
+
+- Hláška a panel sú v spoločnom kontajneri `.bottom` (hláška nad panelom), aby hláška o chybe uloženia nezakryla tlačidlo v otvorenom paneli. Panel je na rovnakom mieste ako predtým.
+- Testovací používateľ vznikol cez admin API lokálnej kópie (`/auth/v1/admin/users`) namiesto klikania v Studiu, výsledok je rovnaký.
+- Na Macu nie je `/usr/bin/google-chrome`, overovalo sa v Chrome for Testing (`chrome-headless-shell`) stiahnutom do dočasného priečinka. Cesta v `CLAUDE.md` platí asi pre iné prostredie.
