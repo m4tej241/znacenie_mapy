@@ -1,7 +1,7 @@
 ---
 id: T-003
 nazov: Ukladanie označení do databázy
-stav: review
+stav: done
 faza: 1
 zavisi-od: [T-001, T-002]
 vetva: tiket/T-003-ukladanie-oznaceni

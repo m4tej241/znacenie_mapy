@@ -17,7 +17,7 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 |---|---|---|---|---|
 | [T-001](T-001-supabase-schema.md) | Supabase projekt a databázová schéma | 1 | done | – |
 | [T-002](T-002-prihlasenie.md) | Prihlásenie cez Google a odhlásenie | 1 | done | – |
-| [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | review | T-001, T-002 |
+| [T-003](T-003-ukladanie-oznaceni.md) | Ukladanie označení do databázy | 1 | done | T-001, T-002 |
 | [T-004](T-004-vrstva-prejdenych.md) | Vrstva prejdených úsekov z databázy | 1 | draft | T-003 |
 | [T-005](T-005-undo-offline.md) | Undo a hlásenie pri výpadku internetu | 1 | draft | T-003 |
 | [T-006](T-006-ucet-zmazanie.md) | Stránka účtu a zmazanie účtu | 1 | draft | T-002 |
@@ -26,11 +26,11 @@ Stavy: `draft` → `ready` → `in-progress` → `review` → `done`.
 
 ## Ďalšie kroky (stav k 12. 12. 2026)
 
-Kde sme skončili: T-001 je hotová a zmergovaná v `dev` (schéma, RLS, 41 065 úsekov v skutočnom Supabase projekte, testovacia databáza v `scripts/` a `supabase/`).
+Kde sme skončili: T-003 je hotová a zmergovaná v `dev` (označenia sa ukladajú do `user_segments`, optimistický update, hlášky pri chybách). Lokálna testovacia kópia má pri `npm run dev:testdb` tlačidlo „Prihlásiť ako testovací používateľ“.
 
-1. **T-003: Ukladanie označení do databázy.** Ďalšia veľká funkcia. Tiket je `ready` (12. 12. 2026). Ďalej v novej konverzácii `/implement T-003` (treba bežiaci Docker Desktop).
-2. **Potom T-004** (vrstva prejdených úsekov z databázy), ďalej T-005, T-006, T-008.
-3. **Nasadenie:** `dev` je pred `main` (prihlásenie a úvodná stránka ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
+1. **T-004: Vrstva prejdených úsekov z databázy.** Tiket je `draft`: najprv diskusia a `/ticket`, stav `ready`, potom `/implement T-004` (treba bežiaci Docker Desktop).
+2. **Potom T-005, T-006, T-008.**
+3. **Nasadenie:** `dev` je pred `main` (prihlásenie, úvodná stránka a ukladanie označení ešte nie sú na GitHub Pages). Merge `dev` → `main` keď vlastník rozhodne. GitHub secrets pre Supabase sú pripravené.
 4. **Pred prvou aktualizáciou dát trás** (nový beh pipeline + import): vymyslieť, ako preniesť označenia z úsekov, ktoré v OSM zmenili tvar a dostali nové ID. Pipeline aj import treba vtedy spustiť spolu.
 
 Dobré vedieť:
